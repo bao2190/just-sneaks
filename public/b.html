@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Just Sneaks demo sneaker boutique. Version B: pick your size first and see only shoes in stock for you."
+    />
+    <title>Just Sneaks — shop (Version B: size first)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
+    <script type="module" src="flow-b.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-name" href="index.html">Just Sneaks</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="b.html" aria-current="page">Shop by size</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="plan.html">Plan</a>
+        <a class="nav-link bag-link" href="#bag"
+          >Bag (<span id="bag-count">0</span>)</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero hero-single wrap" aria-labelledby="home-title">
+        <div>
+          <p class="eyebrow">Demo boutique · Version B: size first</p>
+          <h1 id="home-title">Start with your size</h1>
+          <p class="hero-summary">
+            Pick your size once. We'll only show shoes and colorways that are in
+            stock for you, and you can add them straight to your bag.
+          </p>
+          <p><a href="index.html">Try Version A: browse first</a></p>
+        </div>
+        <div id="size-picker" class="size-first"></div>
+      </section>
+
+      <section class="section wrap" aria-labelledby="shop-title">
+        <p class="section-number">01 / In your size</p>
+        <h2 id="shop-title">In stock for you</h2>
+        <p id="results-summary" class="muted" role="status"></p>
+        <ul id="product-grid" class="product-grid"></ul>
+      </section>
+
+      <section
+        id="bag"
+        class="section wrap bag-section"
+        aria-labelledby="bag-title"
+      >
+        <p class="section-number">Your bag</p>
+        <h2 id="bag-title">Bag</h2>
+        <ul id="bag-list" class="bag-list"></ul>
+        <p class="bag-total-row">Total: <strong id="bag-total">$0</strong></p>
+        <p class="muted">
+          Demo checkout: no name, address or payment is asked for or saved. Your
+          bag, demo stock and order history are kept only in this browser.
+        </p>
+        <div class="checkout-row">
+          <button id="place-order" class="button" type="button">
+            Place demo order
+          </button>
+          <button id="reset-demo" class="text-button" type="button">
+            Reset demo data
+          </button>
+        </div>
+        <p id="bag-status" class="form-message" role="status"></p>
+        <div class="history">
+          <h3 tabindex="-1">Your demo orders</h3>
+          <ol id="order-history" class="order-history"></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>Just Sneaks · <span id="year">2026</span></p>
+      <p>
+        A demo boutique. Products, prices and stock are made up. No real orders
+        or payments.
+      </p>
+    </footer>
+  </body>
+</html>

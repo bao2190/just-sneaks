@@ -4,9 +4,9 @@ The durable record of agreed decisions and actual evidence. `Not chosen yet` is 
 
 ## Current stage
 
-- Stage: Improve — Version B chosen for launch; the change from the tester's feedback is built.
-- Current feature: `IMPROVE-001`: Version B remembers the shopper's size.
-- Next small decision: the classmate repeats the task in Version B with the change, and the owner records how it went.
+- Stage: Improve complete — Version B launches; the tester repeated the task with the change.
+- Current feature: none open after `PLAN-001`, `BUILD-001` and `IMPROVE-001` merge.
+- Next small decision: add real, licensed photos, or make Version B the home page.
 
 ## Product boundary
 
@@ -70,4 +70,4 @@ Placeholder photos from online are acceptable for now (learner, 2026-12-10). Use
 
 ## Later
 
-The tester repeats the task with the change. Real, licensed photos (close-ups and worn in real settings). Possibly make Version B the home page.
+Real, licensed photos (close-ups and worn in real settings). Possibly make Version B the home page.

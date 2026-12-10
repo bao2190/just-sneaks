@@ -34,6 +34,7 @@ The learner asked to expedite these stages, then answered the open decisions at 
 
 ## IMPROVE-001
 
-| Checkpoint | Actual words or labeled paraphrase                          | Assistance supplied                                       | Evidence or gap       |
-| ---------- | ----------------------------------------------------------- | --------------------------------------------------------- | --------------------- |
-| Change     | Learner chose "Remember the size" from three AI suggestions | AI proposed the options and built the change and its test | Tester repeat pending |
+| Checkpoint | Actual words or labeled paraphrase                                                                                       | Assistance supplied                                       | Evidence or gap |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------- |
+| Change     | Learner chose "Remember the size" from three AI suggestions                                                              | AI proposed the options and built the change and its test | —               |
+| Repeat     | Learner's report: the classmate repeated the task in Version B and found it "more straight forward and self explanatory" | AI wrote the repeat task                                  | —               |

@@ -6,6 +6,7 @@ const KEYS = {
   bag: "just-sneaks-bag",
   sold: "just-sneaks-sold",
   orders: "just-sneaks-orders",
+  size: "just-sneaks-size",
 };
 
 const money = new Intl.NumberFormat("en-US", {
@@ -250,6 +251,16 @@ export function getOrders() {
   return Array.isArray(orders)
     ? orders.filter((order) => order && typeof order.reference === "string")
     : [];
+}
+
+/** The shopper's size, remembered in this browser only (Version B). */
+export function getSavedSize() {
+  const size = read(KEYS.size, null);
+  return SIZES.includes(size) ? size : null;
+}
+
+export function saveSize(size) {
+  if (SIZES.includes(size)) write(KEYS.size, size);
 }
 
 export function resetDemo() {

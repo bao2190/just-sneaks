@@ -168,3 +168,22 @@ test("keyboard: choose a size and add to bag without a mouse", async ({
   await page.keyboard.press("Enter");
   await expect(bagCount(page)).toHaveText("1");
 });
+
+test("improve: version B remembers your size after a reload, until reset", async ({
+  page,
+}) => {
+  await page.goto("/b.html");
+  await page.locator('label[for="shop-size-10"]').click();
+  await page.reload();
+  await expect(page.locator("#shop-size-10")).toBeChecked();
+  await expect(page.locator("#results-summary")).toContainText(
+    "in stock in size 10. We remembered your size",
+  );
+  await expect(page.locator(".product-card").first()).toBeVisible();
+  await page.getByRole("button", { name: "Reset demo data" }).click();
+  await expect(page.locator("#results-summary")).toContainText(
+    "Pick your size",
+  );
+  await page.reload();
+  await expect(page.locator("#shop-size-10")).not.toBeChecked();
+});

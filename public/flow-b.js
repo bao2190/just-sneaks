@@ -1,7 +1,14 @@
 // Version B: size first. Pick your size once, then see only shoes that are
 // in stock in that size and add them straight from the grid.
 import { PRODUCTS } from "./catalog.js";
-import { addToBag, canAdd, formatPrice, onChange } from "./store.js";
+import {
+  addToBag,
+  canAdd,
+  formatPrice,
+  getSavedSize,
+  onChange,
+  saveSize,
+} from "./store.js";
 import {
   colorwayFieldset,
   h,
@@ -15,7 +22,13 @@ const picker = document.querySelector("#size-picker");
 const grid = document.querySelector("#product-grid");
 const summary = document.querySelector("#results-summary");
 
-const state = { size: null, colorways: new Map(), messages: new Map() };
+const remembered = getSavedSize();
+const state = {
+  size: remembered,
+  remembered: Boolean(remembered),
+  colorways: new Map(),
+  messages: new Map(),
+};
 
 function inStockColorways(product) {
   return product.colorways.filter(
@@ -31,6 +44,8 @@ function renderPicker() {
       selected: state.size,
       onPick: (size) => {
         state.size = size;
+        state.remembered = false;
+        saveSize(size);
         state.messages.clear();
         renderGrid();
       },
@@ -47,7 +62,11 @@ function renderGrid() {
   const matches = PRODUCTS.filter(
     (product) => inStockColorways(product).length > 0,
   );
-  summary.textContent = `${matches.length} of ${PRODUCTS.length} styles are in stock in size ${state.size}.`;
+  summary.textContent =
+    `${matches.length} of ${PRODUCTS.length} styles are in stock in size ${state.size}.` +
+    (state.remembered
+      ? " We remembered your size from last time; pick another anytime."
+      : "");
   const focused = document.activeElement?.dataset?.focusId;
   grid.replaceChildren(
     ...matches.map((product) => {
@@ -116,7 +135,15 @@ function renderGrid() {
     grid.querySelector(`[data-focus-id="${CSS.escape(focused)}"]`)?.focus();
 }
 
-onChange(() => renderGrid());
+onChange(() => {
+  if (state.size && !getSavedSize()) {
+    // "Reset demo data" also forgets the remembered size.
+    state.size = null;
+    state.remembered = false;
+    renderPicker();
+  }
+  renderGrid();
+});
 renderPicker();
 renderGrid();
 mountBag();

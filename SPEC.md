@@ -4,9 +4,9 @@ The durable record of agreed decisions and actual evidence. `Not chosen yet` is 
 
 ## Current stage
 
-- Stage: Build — two versions are built and checked; waiting for a real tester.
-- Current feature: `PLAN-001` + `BUILD-001` (issue #3), expedited at the owner's request: the AI drafted, the owner approved the key choices.
-- Next small decision: a student outside the team tries the same task in Version A and Version B without coaching; then the owner picks the version to launch.
+- Stage: Improve — Version B chosen for launch; the change from the tester's feedback is built.
+- Current feature: `IMPROVE-001`: Version B remembers the shopper's size.
+- Next small decision: the classmate repeats the task in Version B with the change, and the owner records how it went.
 
 ## Product boundary
 
@@ -46,14 +46,23 @@ A demo online sneaker boutique. It needs size selection, inventory validation an
 
 ## BUILD-001 — two versions
 
-| Item                               | Agreement or evidence                                                                                                                                                                    |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Files                              | `public/catalog.js`, `store.js`, `ui.js`, `flow-a.js`, `flow-b.js`, `index.html` (A), `b.html` (B), `plan.html`, `styles.css`; tests in `tests/browser/store.spec.js` and `site.spec.js` |
-| Inventory validation               | Sold-out sizes and colorways can't be chosen; adding more than is left shows "Only N in stock in size X"; bag + stops at the stock limit; placing an order re-checks stock               |
-| Dynamic cart                       | Bag count, line totals and total update on every change; − / + and Remove on each line; the bag is saved in this browser                                                                 |
-| Reload check                       | A demo order's reference, items and total stay in "Your demo orders" after a reload, and that size's stock goes down                                                                     |
-| Real tester (A and B, no coaching) | Not done yet — needs a real student                                                                                                                                                      |
-| Version to launch and why          | Not chosen yet — owner's decision after the test                                                                                                                                         |
+| Item                               | Agreement or evidence                                                                                                                                                                                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Files                              | `public/catalog.js`, `store.js`, `ui.js`, `flow-a.js`, `flow-b.js`, `index.html` (A), `b.html` (B), `plan.html`, `styles.css`; tests in `tests/browser/store.spec.js` and `site.spec.js`                                                                             |
+| Inventory validation               | Sold-out sizes and colorways can't be chosen; adding more than is left shows "Only N in stock in size X"; bag + stops at the stock limit; placing an order re-checks stock                                                                                           |
+| Dynamic cart                       | Bag count, line totals and total update on every change; − / + and Remove on each line; the bag is saved in this browser                                                                                                                                             |
+| Reload check                       | A demo order's reference, items and total stay in "Your demo orders" after a reload, and that size's stock goes down                                                                                                                                                 |
+| Real tester (A and B, no coaching) | Owner's report: a classmate did the same task in both versions with no hitches, and found Version B more practical because it shows only what is available in their size, so they don't find a shoe and colorway they like only to learn it's sold out in their size |
+| Version to launch and why          | Not chosen yet — owner's decision after the test                                                                                                                                                                                                                     |
+
+## IMPROVE-001 — remember the size
+
+| Item                                        | Agreement or evidence                                                                                                                                                                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Feedback                                    | The tester preferred seeing only what is available in their size (see BUILD-001)                                                                                                                                                     |
+| Change (owner chose it from AI suggestions) | Version B saves the chosen size in this browser and uses it on the next visit, with the note "We remembered your size from last time; pick another anytime." "Reset demo data" forgets it. Only the size is stored, nothing personal |
+| Check                                       | New browser test: pick size 10, reload, size 10 is still chosen; reset clears it. AI, 2026-12-10: passed in a real browser, and the full task (size 10, add, quantity 2, order, reload) still worked                                 |
+| Tester repeats the task                     | Not done yet                                                                                                                                                                                                                         |
 
 ## Images
 
@@ -61,4 +70,4 @@ Placeholder photos from online are acceptable for now (learner, 2026-12-10). Use
 
 ## Later
 
-Real tester for A and B, launch choice, then Improve (fix one thing from feedback, tester repeats the task). Real, licensed photos (close-ups and worn in real settings).
+The tester repeats the task with the change. Real, licensed photos (close-ups and worn in real settings). Possibly make Version B the home page.

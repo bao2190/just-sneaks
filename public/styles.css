@@ -1,0 +1,199 @@
+/* Just Sneaks: neutral starter styles.
+   The brand look is not chosen yet; these are placeholders until the Plan stage. */
+:root {
+  --color-paper: #f5f4f0;
+  --color-ink: #1d1d1b;
+  --color-muted: #55544f;
+  --color-line: #cfcdc6;
+  --color-accent: #e4e2dc;
+  --color-white: #fff;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, menlo, consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  transform: translateY(-180%);
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.wrap {
+  width: min(calc(100% - 2.5rem), 72rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.5rem;
+}
+
+.nav-link {
+  padding-block: 0.4rem;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link[aria-current="page"],
+.nav-link:hover {
+  border-color: currentcolor;
+}
+
+.eyebrow,
+.section-number {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0.6rem 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0.3rem 0 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+.hero-summary,
+.muted {
+  color: var(--color-muted);
+}
+
+.status-card {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+.section {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.data-table caption {
+  margin-bottom: 0.8rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.8rem 0.9rem 0.8rem 0;
+  border-top: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+@media (width <= 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 2rem;
+  }
+}

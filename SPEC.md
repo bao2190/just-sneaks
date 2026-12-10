@@ -4,9 +4,9 @@ The durable record of agreed decisions and actual evidence. `Not chosen yet` is 
 
 ## Current stage
 
-- Stage: Research — framework copied from The Forever Tee; three sites picked.
-- Current feature: `RESEARCH-001` — compare three sneaker stores and choose an audience.
-- Next small decision: review and keep RESEARCH-001, then start Plan.
+- Stage: Improve complete — Version B launches; the tester repeated the task with the change.
+- Current feature: none open after `PLAN-001`, `BUILD-001` and `IMPROVE-001` merge.
+- Next small decision: add real, licensed photos, or make Version B the home page.
 
 ## Product boundary
 
@@ -28,10 +28,46 @@ A demo online sneaker boutique. It needs size selection, inventory validation an
 | ------------ | --------------- | --------------- | ------------------------------ |
 | RESEARCH-001 | Not changed yet | Not created yet | Not run yet                    |
 
+## PLAN-001 — plan (AI draft; owner approved 2026-12-10)
+
+| Item                                | Agreement or evidence                                                                                                                                                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Customer                            | The lifestyle buyer from RESEARCH-001, mid-30s to early 40s, shopping for shoes to walk in or go out in                                                                                                                                                |
+| Owner's reason for this customer    | "the older lifestyle buyer are more likely to have established purchasing power and value quality, comfort, and versatility over trends, which better aligns with the identity I want to establish as a premium sneaker boutique"                      |
+| Goal and finish                     | Find a shoe, colorway and size that's in stock, then place a demo order. Done = an order reference (like `JS-20261210-4821`) with items, sizes and total that is still there after a reload                                                            |
+| Two ways (owner chose to keep both) | **A, browse first** (`index.html`): grid with colorways on each card, then a detail panel for colorway, size and quantity. **B, size first** (`b.html`): pick a size once, see only shoes in stock in that size, add from each card                    |
+| Tools                               | Plain HTML, CSS and JavaScript modules; one demo catalog file; the browser's localStorage. No framework, database or payment service                                                                                                                   |
+| Kept small                          | In: six demo shoes, stock per colorway and size, size required, stock limits, live bag, demo order and history. Out: real photos, payment, accounts, shipping, search, reviews                                                                         |
+| Honest persuasion                   | Only the demo stock numbers; no countdowns, "selling fast" labels or invented reviews. Drawings are labeled as placeholders until real, licensed photos are added                                                                                      |
+| User stories (owner approved)       | 1 colorways on the grid; 2 an in-stock size is required; 3 can't add more than is in stock; 4 the bag and total update live and survive reload; 5 a demo order with a reference survives reload and lowers stock. Steps and results are on `plan.html` |
+| Keyboard, phone, privacy            | Stories 2–5 work with the keyboard; no sideways scroll at 375px and 44px tap targets; no name, email, address or payment is collected; "Reset demo data" clears the browser storage                                                                    |
+| Measure (owner approved)            | Share of visitors who choose a size and add to bag, A vs B, with Fathom Analytics custom events. Planned only; not installed                                                                                                                           |
+| Catalog (owner approved)            | Daily Walker, City Low, Court Classic, Night Out (lifestyle); Weekend Runner, Trail Light (active); $85–$130; 2–3 colorways each; made-up stock                                                                                                        |
+
+## BUILD-001 — two versions
+
+| Item                               | Agreement or evidence                                                                                                                                                                                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Files                              | `public/catalog.js`, `store.js`, `ui.js`, `flow-a.js`, `flow-b.js`, `index.html` (A), `b.html` (B), `plan.html`, `styles.css`; tests in `tests/browser/store.spec.js` and `site.spec.js`                                                                             |
+| Inventory validation               | Sold-out sizes and colorways can't be chosen; adding more than is left shows "Only N in stock in size X"; bag + stops at the stock limit; placing an order re-checks stock                                                                                           |
+| Dynamic cart                       | Bag count, line totals and total update on every change; − / + and Remove on each line; the bag is saved in this browser                                                                                                                                             |
+| Reload check                       | A demo order's reference, items and total stay in "Your demo orders" after a reload, and that size's stock goes down                                                                                                                                                 |
+| Real tester (A and B, no coaching) | Owner's report: a classmate did the same task in both versions with no hitches, and found Version B more practical because it shows only what is available in their size, so they don't find a shoe and colorway they like only to learn it's sold out in their size |
+| Version to launch and why          | Not chosen yet — owner's decision after the test                                                                                                                                                                                                                     |
+
+## IMPROVE-001 — remember the size
+
+| Item                                        | Agreement or evidence                                                                                                                                                                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Feedback                                    | The tester preferred seeing only what is available in their size (see BUILD-001)                                                                                                                                                     |
+| Change (owner chose it from AI suggestions) | Version B saves the chosen size in this browser and uses it on the next visit, with the note "We remembered your size from last time; pick another anytime." "Reset demo data" forgets it. Only the size is stored, nothing personal |
+| Check                                       | New browser test: pick size 10, reload, size 10 is still chosen; reset clears it. AI, 2026-12-10: passed in a real browser, and the full task (size 10, add, quantity 2, order, reload) still worked                                 |
+| Tester repeats the task                     | Not done yet                                                                                                                                                                                                                         |
+
 ## Images
 
 Placeholder photos from online are acceptable for now (learner, 2026-12-10). Use openly licensed photos with credit, avoid brand logos, and replace them with real photos later.
 
 ## Later
 
-Plan (stories, inventory and cart plan), Build (store with inventory validation and dynamic cart), Improve (real tester, fix, retry).
+Real, licensed photos (close-ups and worn in real settings). Possibly make Version B the home page.

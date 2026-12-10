@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The plan for Just Sneaks: customer, two ways to shop, user stories, checks and what to measure."
+    />
+    <title>Just Sneaks — plan</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-name" href="index.html">Just Sneaks</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="b.html">Shop by size</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="plan.html" aria-current="page">Plan</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero hero-single wrap" aria-labelledby="plan-title">
+        <div>
+          <p class="eyebrow">PLAN-001 · AI draft for the owner's review</p>
+          <h1 id="plan-title">The plan</h1>
+          <p class="hero-summary">
+            Who the store is for, two ways to get them to a finished order, and
+            how we'll check it. Built from the research on Nike, Converse and
+            Adidas.
+          </p>
+        </div>
+      </section>
+
+      <section class="section wrap" aria-labelledby="goal-title">
+        <p class="section-number">01 / Customer and goal</p>
+        <h2 id="goal-title">Who, what, and what “done” looks like</h2>
+        <p>
+          <strong>Customer:</strong> a lifestyle buyer, around mid-30s to early
+          40s, who wants good shoes to walk in or go out in. Not a collector:
+          this pair may be one of their main pairs.
+        </p>
+        <p>
+          <strong>Goal:</strong> find a shoe and colorway they like, in their
+          size and in stock, and place a demo order.
+        </p>
+        <p>
+          <strong>When they finish they see:</strong> an order reference (like
+          JS-20261210-4821) with the shoe, colorway, size, quantity and total,
+          still there after a reload.
+        </p>
+      </section>
+
+      <section class="section wrap" aria-labelledby="ways-title">
+        <p class="section-number">02 / Two ways to get there</p>
+        <h2 id="ways-title">Version A and Version B</h2>
+        <section
+          class="table-scroll"
+          aria-label="Version comparison table"
+          tabindex="0"
+        >
+          <table class="data-table">
+            <caption>
+              Same products, stock and bag; a different first step
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">How it works</th>
+                <th scope="col">Tools it needs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="index.html">A: browse first</a></th>
+                <td>
+                  A grid of every shoe with its colorways (copied from Nike).
+                  Open a shoe to see a side view and a close-up (from Converse),
+                  then choose colorway, size and quantity.
+                </td>
+                <td>
+                  Product grid with colorway swatches, a detail panel, a − / +
+                  quantity field, the shared bag
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="b.html">B: size first</a></th>
+                <td>
+                  Pick your size once. Only shoes and colorways in stock in that
+                  size appear, and each card adds straight to the bag.
+                </td>
+                <td>
+                  A size picker, a grid filtered by stock, colorway choice on
+                  each card, the shared bag
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          Both use plain HTML, CSS and JavaScript, one demo catalog file, and
+          the browser's own storage. No framework, server database or payment
+          service.
+        </p>
+      </section>
+
+      <section class="section wrap" aria-labelledby="scope-title">
+        <p class="section-number">03 / Small enough to finish</p>
+        <h2 id="scope-title">In and out</h2>
+        <p>
+          <strong>In:</strong> six demo shoes with colorways; demo stock for
+          every colorway and size; size required; never more in the bag than in
+          stock; − / + and Remove in the bag with live totals; a demo order with
+          a reference; order history after reload.
+        </p>
+        <p>
+          <strong>Out for now:</strong> real photos, payment, accounts,
+          shipping, search, reviews, filters other than size.
+        </p>
+        <p>
+          <strong>Honest persuasion:</strong> stock numbers are the demo data,
+          never invented urgency. No countdowns, “selling fast” labels or
+          made-up reviews. Close-ups and a “worn in a real setting” slot carry
+          the research direction; drawings stand in until real, licensed photos
+          are added.
+        </p>
+      </section>
+
+      <section class="section wrap" aria-labelledby="stories-title">
+        <p class="section-number">04 / User stories</p>
+        <h2 id="stories-title">Five stories with steps and results</h2>
+        <section
+          class="table-scroll"
+          aria-label="User stories table"
+          tabindex="0"
+        >
+          <table class="data-table">
+            <caption>
+              Each story is checked by an automated browser test
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Story</th>
+                <th scope="col">As the shopper…</th>
+                <th scope="col">Steps</th>
+                <th scope="col">Expected result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. See the colorways while scrolling</th>
+                <td>
+                  A lifestyle shopper who is just browsing wants to see each
+                  shoe's colorways on the grid, so they get a general idea fast.
+                </td>
+                <td>
+                  Open the shop (Version A). Press a colorway swatch on a card.
+                </td>
+                <td>
+                  The card's drawing and colorway name change without leaving
+                  the grid.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">2. Pick a size that's in stock</th>
+                <td>
+                  The shopper wants to choose a colorway and size that are
+                  actually available, so they don't order something we can't
+                  send.
+                </td>
+                <td>
+                  Open a shoe (A) or pick a size first (B). Try to add without a
+                  size. Look at a sold-out size. Pick an available size and add
+                  it.
+                </td>
+                <td>
+                  Without a size, nothing is added and a message says “Choose a
+                  size first.” Sold-out sizes can't be chosen. Once added, the
+                  bag count goes up.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">3. Can't add more than we have</th>
+                <td>
+                  The shopper wants to know right away when there aren't enough
+                  pairs, so the order doesn't fail later.
+                </td>
+                <td>
+                  Choose a size with 2 left. Type a quantity of 3 and add. Then
+                  use + in the bag.
+                </td>
+                <td>
+                  A message says only 2 are in stock and nothing is added. The +
+                  buttons stop at the stock limit.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">4. Change the bag and see the total</th>
+                <td>
+                  The shopper wants the bag to update as they change it, so they
+                  always know what they'll pay.
+                </td>
+                <td>
+                  Use + and − on a bag line, then Remove. Reload the page.
+                </td>
+                <td>
+                  Line totals, the bag total and the count update right away.
+                  The bag is still there after a reload.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">5. Place a demo order and find it again</th>
+                <td>
+                  The shopper wants an order reference, so they know the order
+                  went through even after a reload.
+                </td>
+                <td>Place a demo order. Reload the page.</td>
+                <td>
+                  A reference like JS-20261210-4821, with the items, sizes and
+                  total, is shown and is still in “Your demo orders” after
+                  reload. That size's demo stock is lower.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="section wrap" aria-labelledby="checks-title">
+        <p class="section-number">05 / Checks and privacy</p>
+        <h2 id="checks-title">How we'll check it</h2>
+        <h3>Keyboard</h3>
+        <p>
+          Finish stories 2–5 with only Tab, arrow keys, Space and Enter. Focus
+          is always visible, and the skip link is the first stop.
+        </p>
+        <h3>Phone</h3>
+        <p>
+          At 375 pixels wide, no sideways scrolling on any page, and buttons are
+          big enough to tap.
+        </p>
+        <h3>Private data</h3>
+        <p>
+          The store never asks for a name, email, address or payment. Only the
+          bag, demo stock and demo orders are saved, in this browser. “Reset
+          demo data” clears them.
+        </p>
+      </section>
+
+      <section class="section wrap" aria-labelledby="measure-title">
+        <p class="section-number">06 / Measure</p>
+        <h2 id="measure-title">One thing worth measuring</h2>
+        <p>
+          <strong>What:</strong> the share of visitors who choose a size and add
+          a pair to the bag, compared between Version A and Version B.
+        </p>
+        <p>
+          <strong>Tool:</strong> Fathom Analytics, a privacy-friendly tool,
+          using a custom event for “added to bag” on each version. Planned only;
+          not installed.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>Just Sneaks · <span id="year">2026</span></p>
+      <p>
+        A demo boutique. Products, prices and stock are made up. No real orders
+        or payments.
+      </p>
+    </footer>
+  </body>
+</html>

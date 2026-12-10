@@ -5,40 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Just Sneaks, an online sneaker boutique in progress. Research comes first; the store is built in later stages."
+      content="Just Sneaks demo sneaker boutique. Version A: browse every shoe and its colorways, then choose a size."
     />
-    <title>Just Sneaks — sneaker boutique in progress</title>
+    <title>Just Sneaks — shop (Version A: browse first)</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <script src="site.js" defer></script>
+    <script type="module" src="flow-a.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header wrap">
       <a class="brand-name" href="index.html">Just Sneaks</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="b.html">Shop by size</a>
         <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="plan.html">Plan</a>
+        <a class="nav-link bag-link" href="#bag"
+          >Bag (<span id="bag-count">0</span>)</a
+        >
       </nav>
     </header>
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="home-title">
         <div>
-          <p class="eyebrow">Online sneaker boutique / in progress</p>
-          <h1 id="home-title">Just Sneaks</h1>
+          <p class="eyebrow">Demo boutique · Version A: browse first</p>
+          <h1 id="home-title">Sneakers to walk in and go out in</h1>
           <p class="hero-summary">
-            A small online sneaker boutique, planned one decision at a time. The
-            audience, brand and look are not chosen yet.
+            See every shoe and its colorways, then open one to choose a size.
+            Sold-out sizes can't be picked, and your bag never holds more pairs
+            than we have.
           </p>
-          <div class="status-card">
-            <h2>Coming in later stages</h2>
-            <p class="muted">
-              Size selection, inventory checks and a cart that updates as you
-              shop. Demo only: no real orders or payments.
-            </p>
-            <p><a href="research.html">See the research so far</a></p>
-          </div>
+          <p><a href="b.html">Try Version B: pick your size first</a></p>
         </div>
         <img
           src="assets/sneaker.svg"
@@ -47,11 +47,60 @@
           height="360"
         />
       </section>
+
+      <section class="section wrap" aria-labelledby="shop-title">
+        <p class="section-number">01 / Browse</p>
+        <h2 id="shop-title">All styles</h2>
+        <ul id="product-grid" class="product-grid"></ul>
+      </section>
+
+      <section id="detail" class="section wrap" aria-labelledby="detail-title">
+        <p class="section-number">02 / Choose</p>
+        <h2 id="detail-title" tabindex="-1">Pick a shoe</h2>
+        <div id="detail-body" class="detail">
+          <p class="muted">
+            Choose "View sizes" on a shoe above to pick its colorway, size and
+            quantity.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="bag"
+        class="section wrap bag-section"
+        aria-labelledby="bag-title"
+      >
+        <p class="section-number">Your bag</p>
+        <h2 id="bag-title">Bag</h2>
+        <ul id="bag-list" class="bag-list"></ul>
+        <p class="bag-total-row">Total: <strong id="bag-total">$0</strong></p>
+        <p class="muted">
+          Demo checkout: no name, address or payment is asked for or saved. Your
+          bag, demo stock, order history and (in Version B) your size are kept
+          only in this browser.
+        </p>
+        <div class="checkout-row">
+          <button id="place-order" class="button" type="button">
+            Place demo order
+          </button>
+          <button id="reset-demo" class="text-button" type="button">
+            Reset demo data
+          </button>
+        </div>
+        <p id="bag-status" class="form-message" role="status"></p>
+        <div class="history">
+          <h3 tabindex="-1">Your demo orders</h3>
+          <ol id="order-history" class="order-history"></ol>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer wrap">
       <p>Just Sneaks · <span id="year">2026</span></p>
-      <p>A demo boutique. No real orders.</p>
+      <p>
+        A demo boutique. Products, prices and stock are made up. No real orders
+        or payments.
+      </p>
     </footer>
   </body>
 </html>

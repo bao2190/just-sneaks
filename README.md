@@ -1,10 +1,10 @@
 # Just Sneaks
 
-> **Status:** `RESEARCH-001` in progress. The store is not built yet. Decisions are recorded in [SPEC.md](SPEC.md) and a short learning record is in [LEARNING.md](LEARNING.md).
+> **Status:** `PLAN-001` and `BUILD-001` built: two versions of the store (A: browse first, B: size first) with size selection, stock checks and a live bag. Waiting on a real tester. Decisions are in [SPEC.md](SPEC.md); the learning record is in [LEARNING.md](LEARNING.md).
 
 **Just Sneaks** is an online sneaker boutique, built as a demo with plain HTML, CSS and JavaScript and published on GitHub Pages. It reuses the framework from [The Forever Tee](https://github.com/bao2190/IS117-Brand-Studio): research → plan → build → improve, one decision at a time, with checks at every step.
 
-The store will need:
+The store has:
 
 - **Size selection** for each sneaker
 - **Inventory validation**, so a shopper can't add more pairs of a size than are in stock (demo stock data)

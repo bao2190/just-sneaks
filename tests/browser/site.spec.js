@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const routes = ["/", "/research.html"];
+const routes = ["/", "/b.html", "/research.html", "/plan.html"];
 
 test("keyboard: the skip link is the first stop and reaches main", async ({
   page,

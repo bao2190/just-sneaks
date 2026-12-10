@@ -4,7 +4,7 @@ AI-drafted, not a transcript or grade. This file is public with the repository, 
 
 - **Project:** Just Sneaks
 - **Started:** 2026-12-10
-- **Review status:** RESEARCH-001 reviewed by the learner as accurate (2026-12-10)
+- **Review status:** RESEARCH-001 reviewed by the learner as accurate (2026-12-10). PLAN-001, BUILD-001 and IMPROVE-001 drafted; awaiting learner review
 
 ## RESEARCH-001
 
@@ -17,3 +17,24 @@ AI-drafted, not a transcript or grade. This file is public with the repository, 
 | Primary shopper     | Learner chose "the relatively older lifestyle buyer (around mid 30s early 40s)" looking for "good shoes to walk in or just to go out in"                                                                                                                              | AI asked which shopper comes first                                                                                                   | Reason for choosing this shopper over the younger one not stated yet |
 | Finding → choice    | Learner (new observation): Nike shows "all the alternate colorways of the shoe on the browsing page," good for users "just scrolling by"; Just Sneaks should copy it                                                                                                  | AI asked for one finding and what to do about it                                                                                     | Assumption and test in next row                                      |
 | Assumption and test | Learner: assumes the shopper "isn't someone who already owns a lot of sneakers or collects," so this pair may be a primary one, hence durability and versatility; test by asking "how often they wear sneakers" and whether sneakers are their main style             | AI asked for the assumption and test, and suggested asking a few people directly or making any on-site question optional and unsaved | —                                                                    |
+
+## PLAN-001 + BUILD-001
+
+The learner asked to expedite these stages, then answered the open decisions at once.
+
+| Checkpoint          | Actual words or labeled paraphrase                                                                                                                                                                                          | Assistance supplied                                                                         | Evidence or gap               |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------- |
+| Pace                | Learner: "for the sake of time and simplicity just expedite the rest of these steps," then asked for "all the parts that need my input upfront"                                                                             | AI drafted the plan, stories, catalog and both versions, then asked four questions together | The plan and code are AI work |
+| Why this shopper    | Learner: the older lifestyle buyer is "more likely to have established purchasing power and value quality, comfort, and versatility over trends," which fits "a premium sneaker boutique"                                   | AI asked, because the research record had this gap                                          | Gap from RESEARCH-001 closed  |
+| Two versions        | Learner chose to keep both drafted versions: A browse first, B size first                                                                                                                                                   | AI proposed both; B builds on the learner's Forever Tee "size first" idea                   | —                             |
+| Stories and measure | Learner approved the five stories and measuring size-and-add-to-bag with Fathom Analytics                                                                                                                                   | AI wrote the stories and proposed the measure                                               | Planned only                  |
+| Catalog             | Learner approved six made-up shoes, $85–$130                                                                                                                                                                                | AI invented the names, prices, colorways and stock                                          | Demo data                     |
+| Real tester         | Learner's report: no hitches; the classmate found Version B "more practical" because shoppers should see "what's available just for their size" and avoid finding a shoe they like only for it to be sold out in their size | AI wrote the task script; the learner ran the test                                          | —                             |
+| Launch choice       | Learner chose Version B: "it's more straightforward and ensures that the user is being shown the options that are the most tailored towards them and most available"                                                        | AI asked                                                                                    | —                             |
+
+## IMPROVE-001
+
+| Checkpoint | Actual words or labeled paraphrase                                                                                       | Assistance supplied                                       | Evidence or gap |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------- |
+| Change     | Learner chose "Remember the size" from three AI suggestions                                                              | AI proposed the options and built the change and its test | —               |
+| Repeat     | Learner's report: the classmate repeated the task in Version B and found it "more straight forward and self explanatory" | AI wrote the repeat task                                  | —               |
